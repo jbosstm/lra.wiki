@@ -5,4 +5,4 @@ For general information about LRA please check the https://narayana.io/ where yo
 This wiki documents the development processes and supplies information for developers.
 
 
-* [LRA release process](../wiki/Narayana-Release-Process)
+* [LRA release process](../wiki/lra-Release-Process)
