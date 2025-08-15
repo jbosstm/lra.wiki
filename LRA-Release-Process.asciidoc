@@ -88,11 +88,25 @@ Go to the directory where the Narayana repository is and run the script:
 [source,sh]
 ----
 # cd $PWD/narayana-release
-./narayana-release-process.sh 1.0.2.Final 1.0.3.Final-SNAPSHOT jbosstm
+./narayana-release-process.sh 1.0.2.Final 1.0.3.Final jbosstm
 ----
 
 * `1.0.2.Final` is the release to be done (most likely the version declared in the `pom.xml` file without `SNAPSHOT`, e.g. `1.0.2.Final-SNAPSHOT`)
 * The new version will be used to update all `pom.xml` files in the code base, e.g. `1.0.3.Final-SNAPSHOT`
+* When the `narayana-release-process.sh` script executes, LRA artifacts are deployed to a private Nexus repository called `narayana-staging`
+** The community won't be able to access the newly released version's artifacts until they've been moved to the public Nexus repository, `narayana`.
+** It's essential to run the validation job before deploying new artifacts to the Nexus public repository. This step ensures that the artifacts meet all Maven Central requirements
+*** If the validation job passes all checks, the new artifacts can be deployed to the `narayana` repository
+**** `cd ~/tmp/lra/1.0.2.Final/lra/`
+**** `mvn nxrm3:staging-move -Dnexus.staging.tag=lra-1.0.2.Final -DreleaseStaging`
+*** If the validation job didn't pass all checks, the new artifacts can be deleted
+**** `cd ~/tmp/lra/1.0.2.Final/lra/`
+**** `mvn nxrm3:staging-delete -Dnexus.staging.tag=lra-1.0.2.Final -DreleaseStaging`
+** After the artifacts have been moved to the `narayana` repository, the validation job for that repository must be executed
+*** The validation job is expected to succeed, as the validation for `narayana-staging` has already passed
+*** If that's the case, execute the following commands to complete the release
+**** `cd ~/tmp/lra/1.0.2.Final/lra/`
+**** `git push origin main --tags`
 
 === Post release actions
 
