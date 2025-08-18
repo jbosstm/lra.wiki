@@ -123,12 +123,12 @@ Go to the directory where the Narayana repository is and run the script:
 project = WFLY AND text~"Update to Narayana LRA" ORDER BY created DESC
 ----
 ** Select the 'Fix Version/s' and Priority (if appropriate).
-** Link it as "blocks" to any open WFLY issues that are resolved/alleviated with the new LRA release
-** Open PR for WildFly, when possible it is recommended to create a branch (with the name of the WFLY issue) from the jboss-as project (https://github.com/jbosstm/jboss-as) and open the PR against wildfly main. This is a more open and collaborative way as more than one collaborator can work on the PR.
 ** Add a description to Wildfly issue (e.g. https://issues.redhat.com/browse/WFLY-20690[WFLY-20690]), for example the release link from GitHub
+** Link it as "blocks" to any open WFLY issues that are resolved/alleviated with the new LRA release
+** When Dependabot opens a PR to bump the LRA version, link the relevant WildFly issue tracker ticket to the PR
 * A PR for Quarkus is automatically opened by the dependabot (checking the PR is good)
 
-* Check that the artifacts that have been deployed to Maven central
+* Check that the artifacts that have been deployed to Maven central (it might take a day or two)
 * Email jbossts-announce@lists.jboss.org modifying this text:
 +
 [source,sh]
