@@ -94,7 +94,7 @@ Go to the directory where the Narayana repository is and run the script:
 * `1.0.2.Final` is the release to be done (most likely the version declared in the `pom.xml` file without `SNAPSHOT`, e.g. `1.0.2.Final-SNAPSHOT`)
 * The new version will be used to update all `pom.xml` files in the code base, e.g. `1.0.3.Final-SNAPSHOT`
 * When the `narayana-release-process.sh` script executes, LRA artifacts are deployed to a private Nexus repository called `narayana-staging`
-** The community won't be able to access the newly released version's artifacts until they've been moved to the public Nexus repository, `narayana`.
+** The community won't be able to access the newly released version's artifacts until they've been moved to the public Nexus repository, `narayana`
 ** It's essential to run the validation job before deploying new artifacts to the Nexus public repository. This step ensures that the artifacts meet all Maven Central requirements
 *** If the validation job passes all checks, the new artifacts can be deployed to the `narayana` repository
 **** `cd ~/tmp/lra/1.0.2.Final/lra/`
