@@ -6,3 +6,5 @@ This wiki documents the development processes and supplies information for devel
 
 
 * [LRA release process](../wiki/lra-Release-Process)
+* [LRA GitHub actions](https://github.com/jbosstm/lra/wiki/Narayana-LRA-CI-(GitHub-Actions))
+* [LRA GitHub issues](https://github.com/jbosstm/lra/wiki/Narayana-LRA-Issues)
