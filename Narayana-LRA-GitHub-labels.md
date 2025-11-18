@@ -2,6 +2,6 @@ Narayana LRA project uses GitHub labels to add information to:
 - issues:
 > - issues/bug : issue is a bug
 > - issues/feature-request: issue is a feature request
-> - already-triaged: issue has already been triaged by the Narayana LRA team. The issue can be fixed by a new Pull Request or a Pull Request has already been opened.
+> - needs-triaged: issue needs input from the Narayana LRA team. The label can be removed when all questions have been addressed and the issue has been verified.
 - pull requests:
 > - Hold: Pull request is not ready for review
