@@ -131,9 +131,9 @@ subject:LRA <VERSION>.Final is released
 
 Hello,
 
-The Narayana team are proud to announce the release of version <VERSION>.Final of LRA!
+The Narayana team is proud to announce the release of version <VERSION>.Final of LRA!
 
-The maven artifacts for the release are available at maven central.
+The maven artifacts for the release will soon be available at maven central.
 
 << (Optional) Description of the main achievements of this release >>
 
