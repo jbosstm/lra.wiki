@@ -19,18 +19,12 @@ WARNING: To release LRA, access to Red Hat's internal systems is needed (e.g. VP
 
 The local environment where the release will take place has to satisfy several prerequisites.
 
-* There should not be any issue tracker in the JBTM project, related to LRA, with priority `blocker`
-** Use the following query to check this requisite
-+
-[source,sh]
-----
-project = JBTM AND priority = Blocker AND component = LRA AND resolution = Unresolved
-----
+* There should not be any blocker or critical issue at https://github.com/jbosstm/lra/issues
+
 ** In case there are blockers, discuss them with the team
 * Ensure LRA's GitHub Actions run successfully without any issue
 * Ensure that JDK17 or higher (`java -version`) is used
-* Ensure `$JAVA_HOME` is set up (it is needed for the idlj generation)
-* Ensure that the user running the release script has permissions to push Narayana's artifacts to https://repository.jboss.org/nexus[https://repository.jboss.org/nexus]
+* Ensure that the user running the release script has permissions to push artifacts to https://repository.jboss.org/nexus[https://repository.jboss.org/nexus]
 ** Maven's `settings.xml` should have the credentials defined for https://repository.jboss.org/nexus[jboss nexus]
 ** To do so, the server with id `jboss-releases-repository` should be defined in `~/.m2/settings.xml`
 +
@@ -83,7 +77,7 @@ WARNING: Ensure you do not have or need `~/tmp` before executing the release pro
 
 === Execute the release script
 
-Go to the directory where the Narayana repository is and run the script:
+Go to the lra project root directory and run the script:
 
 [source,sh]
 ----
